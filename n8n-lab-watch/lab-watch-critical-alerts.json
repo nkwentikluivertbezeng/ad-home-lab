@@ -1,0 +1,410 @@
+{
+ "id": "labWatchAlerts01",
+ "name": "Lab Watch - Critical Alerts",
+ "active": false,
+ "nodes": [
+  {
+   "id": "every-5-min",
+   "name": "Every 5 minutes",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "high-alerts",
+   "name": "High alerts",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    220,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "search_alerts",
+      "hours": "1",
+      "min_level": "10",
+      "agent": "",
+      "rule_id": "",
+      "group": "",
+      "text": "",
+      "limit": "20",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "failed-logins",
+   "name": "Failed logins",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    440,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "search_alerts",
+      "hours": "1",
+      "min_level": "",
+      "agent": "",
+      "rule_id": "",
+      "group": "authentication_failed",
+      "text": "",
+      "limit": "30",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "only-new-alerts",
+   "name": "Only new alerts",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst get = n => { try { return $(n).first().json || {}; } catch (e) { return { ok: false, error: String(e.message || e) }; } };\nconst table = (head, rows) => rows.length\n  ? `<table cellpadding=\"6\" style=\"border-collapse:collapse;font-size:13px;width:100%\">` +\n    `<tr style=\"background:#f0f0f0;text-align:left\">${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` +\n    rows.map(r => `<tr style=\"border-top:1px solid #ddd\">${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + `</table>`\n  : '<p style=\"color:#666\">None.</p>';\nconst h2 = t => `<h3 style=\"margin:18px 0 6px;font-family:sans-serif\">${esc(t)}</h3>`;\nconst fmtTime = t => { const d = t ? new Date(t) : null; return d && !isNaN(d) && d.getFullYear() < 9000 ? d.toLocaleString('en-GB', { timeZone: 'Europe/Paris' }) : ''; };\nconst alertRows = list => (list || []).map(a => [fmtTime(a.time), a.agent, a.rule && a.rule.level, a.rule && a.rule.description, a.user || a.src_ip || '']);\n\n// Settings\nconst FAILED_LOGIN_BURST = 3;   // new failed logins since the last check that trigger an email\nconst KEEP_MINUTES = 180;       // how long an alert id is remembered so it is not sent twice\n\nconst high = get('High alerts');\nconst failed = get('Failed logins');\nconst store = $getWorkflowStaticData('global');\nconst seen = store.seen || {};\nconst nowMs = Date.now();\nfor (const [id, t] of Object.entries(seen)) if (nowMs - t > KEEP_MINUTES * 60000) delete seen[id];\n\nconst fresh = list => (list || []).filter(a => a.alert_id && !seen[a.alert_id]);\nconst newHigh = fresh(high.alerts);\nconst newFailed = fresh(failed.alerts);\nconst firstRun = !store.initialised;\nfor (const a of [...(high.alerts || []), ...(failed.alerts || [])]) if (a.alert_id) seen[a.alert_id] = nowMs;\nstore.seen = seen;\nstore.initialised = true;\n\n// The first run only learns what already exists, so activating the workflow does not send old news.\nif (firstRun) return [];\nconst reasons = [];\nif (newHigh.length) reasons.push(`${newHigh.length} new high-severity alert(s)`);\nif (newFailed.length >= FAILED_LOGIN_BURST) reasons.push(`${newFailed.length} new failed logins`);\nif (!reasons.length) return [];\n\nconst top = newHigh[0] || newFailed[0];\nconst subject = `[Lab] 🚨 ${reasons.join(' · ')} — ${top.rule ? top.rule.description : ''}`.slice(0, 180);\nconst html = `<div style=\"font-family:sans-serif;max-width:720px\">\n<div style=\"background:#c62828;color:#fff;padding:12px 16px;border-radius:6px\"><b style=\"font-size:16px\">🚨 ${esc(reasons.join(' · '))}</b></div>\n${newHigh.length ? h2('High-severity alerts') + table(['Time', 'Agent', 'Level', 'Rule', 'User / IP'], alertRows(newHigh)) : ''}\n${newFailed.length ? h2('Failed logins') + table(['Time', 'Agent', 'Level', 'Rule', 'User / IP'], alertRows(newFailed)) : ''}\n<p style=\"font-size:13px\">Alert ids, for asking Claude to look closer (get_alert):<br><code>${esc([...newHigh, ...newFailed].map(a => a.alert_id).join(', '))}</code></p>\n<p style=\"font-size:11px;color:#888;margin-top:24px\">Sent by the n8n workflow \"Lab Watch - Critical Alerts\" (checks every 5 minutes).</p>\n</div>`;\nreturn [{ json: { subject, html } }];\n"
+   }
+  },
+  {
+   "id": "send-email",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    880,
+    0
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "gmailSmtp000001",
+     "name": "Gmail SMTP"
+    }
+   },
+   "parameters": {
+    "fromEmail": "Lab Watch <you@example.com>",
+    "toEmail": "you@example.com",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "html",
+    "html": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Every 5 minutes": {
+   "main": [
+    [
+     {
+      "node": "High alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "High alerts": {
+   "main": [
+    [
+     {
+      "node": "Failed logins",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Failed logins": {
+   "main": [
+    [
+     {
+      "node": "Only new alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Only new alerts": {
+   "main": [
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Europe/Paris",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "callerPolicy": "workflowsFromSameOwner"
+ },
+ "pinData": {},
+ "tags": [],
+ "versionId": "c0a1b2c3-0000-4000-8000-000000000002"
+}

@@ -207,6 +207,15 @@ Tested: resetting `Administrator`'s password, adding someone to `Domain Admins`,
 
 Scripts and workflows: [`setup-dc-n8n.ps1`](setup-dc-n8n.ps1), [`fix-dc-ssh-allowgroups.ps1`](fix-dc-ssh-allowgroups.ps1), [`merge-lab-ous.ps1`](merge-lab-ous.ps1) and the [`n8n/`](n8n) folder (workflow generator, the runner logic, and test scripts).
 
+### Lab Watch: n8n checks the lab on its own
+
+The MCP tools only run when I ask. **Lab Watch** is the autonomous side: two scheduled n8n workflows reuse the read-only Wazuh runner and email me through Gmail SMTP, with no AI client open.
+
+- **Hourly update:** agents, Wazuh services, alerts by level, notable (level 7+) alerts and failed logins, with a 🟢/🟠/🔴 status in the subject.
+- **Critical alerts:** checks every 5 minutes and emails only on a new level 10+ alert or a burst of failed logins, never twice for the same alert.
+
+Details, setup and the problems I hit: [`n8n-lab-watch/`](n8n-lab-watch).
+
 ## Problems I Hit
 
 ### DNS misconfiguration prevented domain join
@@ -281,5 +290,6 @@ My setup script created a new top-level `Lab Users` OU, but I already had `_USER
   - [ ] Generating security and compliance reports
 - [ ] Log every tool call (who asked, what ran, result) to a file or Wazuh for an audit trail
 - [ ] Add approval workflows and role-based access controls so risky actions (delete, password reset) need a human click first
+- [x] Scheduled monitoring: n8n emails an hourly lab status and instant alerts for high-severity events (Lab Watch)
 - [ ] Investigate AI-assisted SOC workflows by combining Active Directory, Wazuh alerts, and MCP tools: send Wazuh alerts to n8n, let the assistant triage them with AD context, and suggest responses for approval
 

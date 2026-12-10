@@ -6,3 +6,5 @@ client.keys
 *.vbox
 *.iso
 .ssh/
+# generated per machine (holds your email address), import it, do not commit it
+n8n-lab-watch/gmail-smtp-credential.json

@@ -1,0 +1,873 @@
+{
+ "id": "labWatchHourly01",
+ "name": "Lab Watch - Hourly Update",
+ "active": false,
+ "nodes": [
+  {
+   "id": "every-hour",
+   "name": "Every hour",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "hours",
+       "hoursInterval": 1,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "agents",
+   "name": "Agents",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    220,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "agents_status",
+      "hours": "",
+      "min_level": "",
+      "agent": "",
+      "rule_id": "",
+      "group": "",
+      "text": "",
+      "limit": "",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "manager",
+   "name": "Manager",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    440,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "manager_status",
+      "hours": "",
+      "min_level": "",
+      "agent": "",
+      "rule_id": "",
+      "group": "",
+      "text": "",
+      "limit": "",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "alerts-last-hour",
+   "name": "Alerts last hour",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    660,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "alert_summary",
+      "hours": "1",
+      "min_level": "",
+      "agent": "",
+      "rule_id": "",
+      "group": "",
+      "text": "",
+      "limit": "",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "notable-alerts",
+   "name": "Notable alerts",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    880,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "search_alerts",
+      "hours": "1",
+      "min_level": "7",
+      "agent": "",
+      "rule_id": "",
+      "group": "",
+      "text": "",
+      "limit": "15",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "failed-logins",
+   "name": "Failed logins",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    1100,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "alwaysOutputData": true,
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "wazuhToolsRun001",
+     "mode": "list",
+     "cachedResultName": "Wazuh Tools - Runner"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "action": "search_alerts",
+      "hours": "1",
+      "min_level": "",
+      "agent": "",
+      "rule_id": "",
+      "group": "authentication_failed",
+      "text": "",
+      "limit": "15",
+      "alert_id": "",
+      "severity": ""
+     },
+     "matchingColumns": [],
+     "schema": [
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "hours",
+       "displayName": "hours",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "min_level",
+       "displayName": "min_level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "agent",
+       "displayName": "agent",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "rule_id",
+       "displayName": "rule_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "group",
+       "displayName": "group",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "text",
+       "displayName": "text",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "limit",
+       "displayName": "limit",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "any",
+       "removed": false
+      },
+      {
+       "id": "alert_id",
+       "displayName": "alert_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      },
+      {
+       "id": "severity",
+       "displayName": "severity",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true,
+       "type": "string",
+       "removed": false
+      }
+     ],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "build-email",
+   "name": "Build email",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    0
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst get = n => { try { return $(n).first().json || {}; } catch (e) { return { ok: false, error: String(e.message || e) }; } };\nconst table = (head, rows) => rows.length\n  ? `<table cellpadding=\"6\" style=\"border-collapse:collapse;font-size:13px;width:100%\">` +\n    `<tr style=\"background:#f0f0f0;text-align:left\">${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` +\n    rows.map(r => `<tr style=\"border-top:1px solid #ddd\">${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + `</table>`\n  : '<p style=\"color:#666\">None.</p>';\nconst h2 = t => `<h3 style=\"margin:18px 0 6px;font-family:sans-serif\">${esc(t)}</h3>`;\nconst fmtTime = t => { const d = t ? new Date(t) : null; return d && !isNaN(d) && d.getFullYear() < 9000 ? d.toLocaleString('en-GB', { timeZone: 'Europe/Paris' }) : ''; };\nconst alertRows = list => (list || []).map(a => [fmtTime(a.time), a.agent, a.rule && a.rule.level, a.rule && a.rule.description, a.user || a.src_ip || '']);\n\n// Settings: change these to tune the hourly email.\nconst NOTABLE_LEVEL = 7;          // levels at or above this are listed by rule\nconst FAILED_LOGIN_WARN = 3;      // failed logins in the hour that turn the email orange\n\nconst agents = get('Agents');\nconst manager = get('Manager');\nconst alerts = get('Alerts last hour');\nconst notable = get('Notable alerts');\nconst failed = get('Failed logins');\n\nconst issues = [];\nconst errors = [agents, manager, alerts, notable, failed].filter(x => x.ok === false).map(x => x.error);\nif (errors.length) issues.push(`${errors.length} check(s) failed`);\n\nconst down = (agents.agents || []).filter(a => a.status !== 'active');\nif (down.length) issues.push(`${down.length} agent(s) not active`);\nconst stopped = manager.not_running || [];\nconst important = ['wazuh-analysisd', 'wazuh-remoted', 'wazuh-db', 'wazuh-modulesd', 'wazuh-logcollector'];\nconst stoppedImportant = stopped.filter(s => important.some(i => s.startsWith(i)));\nif (stoppedImportant.length) issues.push('Wazuh manager services stopped');\nconst high = alerts.high_severity_count || 0;\nif (high) issues.push(`${high} high-severity alert(s)`);\nconst failedCount = failed.total_matches || 0;\nif (failedCount >= FAILED_LOGIN_WARN) issues.push(`${failedCount} failed logins`);\n\nconst status = high || stoppedImportant.length || down.length ? 'RED' : issues.length ? 'ORANGE' : 'GREEN';\nconst colour = { GREEN: '#1a7f37', ORANGE: '#bf6a02', RED: '#c62828' }[status];\nconst icon = { GREEN: '🟢', ORANGE: '🟠', RED: '🔴' }[status];\nconst now = new Date().toLocaleString('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });\nconst total = alerts.total_alerts ?? '?';\nconst agentLine = agents.total != null ? `${agents.total - down.length}/${agents.total} agents up` : 'agents unknown';\n\nconst subject = `[Lab] ${icon} ${now} · ${total} alerts · ${agentLine}` + (issues.length ? ` · ${issues[0]}` : '');\n\nconst levels = (alerts.by_level || []).map(b => `L${b.level}: ${b.count}`).join(' · ') || 'none';\nconst html = `<div style=\"font-family:sans-serif;max-width:720px\">\n<div style=\"background:${colour};color:#fff;padding:12px 16px;border-radius:6px\">\n  <b style=\"font-size:16px\">${icon} Lab status: ${status}</b><br>\n  <span>${esc(issues.length ? issues.join(' · ') : 'Nothing needs your attention.')}</span>\n</div>\n<p style=\"font-size:13px;color:#444\">Window: the last hour, up to ${esc(now)} (Paris time).</p>\n\n${h2('Agents')}\n${table(['Agent', 'Status', 'IP', 'OS', 'Last keep-alive'], (agents.agents || []).map(a => [a.name, a.status, a.ip, a.os, fmtTime(a.last_keepalive)]))}\n${stoppedImportant.length ? `<p style=\"font-size:13px;color:#c62828\">Core Wazuh services stopped: ${esc(stoppedImportant.join(', '))}</p>` : '<p style=\"font-size:13px;color:#666\">All core Wazuh manager services running.</p>'}\n\n${h2(`Alerts in the last hour: ${total}`)}\n<p style=\"font-size:13px\">By level: ${esc(levels)}</p>\n${h2(`Notable rules (level ${NOTABLE_LEVEL}+)`)}\n${table(['Time', 'Agent', 'Level', 'Rule', 'User / IP'], alertRows(notable.alerts))}\n${h2(`Failed logins: ${failedCount}`)}\n${table(['Time', 'Agent', 'Level', 'Rule', 'User / IP'], alertRows(failed.alerts))}\n${h2('Top rules')}\n${table(['Rule', 'Level', 'Count', 'Description'], (alerts.top_rules || []).slice(0, 5).map(r => [r.rule_id, r.level, r.count, r.description]))}\n${h2('MITRE techniques')}\n<p style=\"font-size:13px\">${esc((alerts.mitre_techniques || []).map(m => `${m.key} (${m.count})`).join(' · ') || 'none')}</p>\n${errors.length ? h2('Checks that failed') + `<pre style=\"font-size:12px\">${esc(errors.join('\\n'))}</pre>` : ''}\n<p style=\"font-size:11px;color:#888;margin-top:24px\">Sent by the n8n workflow \"Lab Watch - Hourly Update\". Dashboard: https://localhost</p>\n</div>`;\n\nreturn [{ json: { subject, html, status } }];\n"
+   }
+  },
+  {
+   "id": "send-email",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1540,
+    0
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "gmailSmtp000001",
+     "name": "Gmail SMTP"
+    }
+   },
+   "parameters": {
+    "fromEmail": "Lab Watch <you@example.com>",
+    "toEmail": "you@example.com",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "html",
+    "html": "={{ $json.html }}",
+    "options": {
+     "appendAttribution": false
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Every hour": {
+   "main": [
+    [
+     {
+      "node": "Agents",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Agents": {
+   "main": [
+    [
+     {
+      "node": "Manager",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Manager": {
+   "main": [
+    [
+     {
+      "node": "Alerts last hour",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alerts last hour": {
+   "main": [
+    [
+     {
+      "node": "Notable alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Notable alerts": {
+   "main": [
+    [
+     {
+      "node": "Failed logins",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Failed logins": {
+   "main": [
+    [
+     {
+      "node": "Build email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build email": {
+   "main": [
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Europe/Paris",
+  "saveDataSuccessExecution": "all",
+  "saveDataErrorExecution": "all",
+  "callerPolicy": "workflowsFromSameOwner"
+ },
+ "pinData": {},
+ "tags": [],
+ "versionId": "c0a1b2c3-0000-4000-8000-000000000001"
+}
